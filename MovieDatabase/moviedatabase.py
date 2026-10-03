@@ -26,9 +26,36 @@ no_of_movies = cur.execute('''
                             LIMIT 10;''').fetchall()
 print(no_of_movies)
 
+#explode = (0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1)
+#fig, ax = plt.subplots()
+#ax.pie(no_of_movies, explode=explode, shadow=True, labels=directors, autopct=lambda p: f'{p * sum(no_of_movies) / 100:.0f}', rotatelabels=True, radius=1)
+#plt.show()
+
+directors = ["Steven Spielberg", "Clint Eastwood", "Woody Allen", "Martin Scorsese"]
+colors = ['b', 'g', 'r', 'k']
+years = []
+ratings = []
+for i in directors:
+    tempyears = cur.execute('''SELECT title_year
+    FROM movies
+    WHERE director_name = ?
+    ORDER BY title_year;
+    ''', (i,)).fetchall()
+
+    tempratings = cur.execute('''SELECT imdb_score
+    FROM movies
+    WHERE director_name = ?
+    ORDER BY title_year;
+    ''', (i,)).fetchall()
+
+    years.append(tempyears)
+    ratings.append(tempratings)
+
+print(years, ratings)
 con.close()
 
-
-fig, ax = plt.subplots()
-ax.pie(no_of_movies, labels=directors, autopct=lambda p: f'{p * sum(no_of_movies) / 100:.0f}')
+fig = plt.figure()
+fig.set_size_inches(8, 6)
+for i in range(len(directors)):
+    plt.plot(years[i], ratings[i], colors[i])
 plt.show()
