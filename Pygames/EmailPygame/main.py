@@ -41,7 +41,7 @@ def blitmenu():
 window.blit(username, (100, 100))
 pygame.display.set_caption( "Kmail" )
 fps = 30
-background = pygame.image.load(r"\Users\user\OneDrive\Desktop\Personal\Productivity\Projects\Python\Dodge\content\images\pexels-pixabay-53594.jpg").convert()
+background = pygame.image.load(r"/Users/kevintodd-yu/Projects/Python/EmailPygame/pexels-pixabay-53594.jpg").convert()
 yv = 1
 xv = 1
 name = inputed.partition('@')[0]
